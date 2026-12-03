@@ -60,17 +60,19 @@ class APIClient:
     def url(self, endpoint: str) -> str:
         return f"{self.base_url}/{endpoint.lstrip('/')}"
 
+    # Do not automatically follow redirects: custom credential headers may
+    # otherwise be forwarded to a different origin. Return 3xx to the caller.
     def get(self, endpoint, params=None):
-        return requests.get(self.url(endpoint), headers=self.headers, params=params, timeout=30)
+        return requests.get(self.url(endpoint), headers=self.headers, params=params, timeout=30, allow_redirects=False)
 
     def post(self, endpoint, json=None):
-        return requests.post(self.url(endpoint), headers=self.headers, json=json, timeout=30)
+        return requests.post(self.url(endpoint), headers=self.headers, json=json, timeout=30, allow_redirects=False)
 
     def put(self, endpoint, json=None):
-        return requests.put(self.url(endpoint), headers=self.headers, json=json, timeout=30)
+        return requests.put(self.url(endpoint), headers=self.headers, json=json, timeout=30, allow_redirects=False)
 
     def patch(self, endpoint, json=None):
-        return requests.patch(self.url(endpoint), headers=self.headers, json=json, timeout=30)
+        return requests.patch(self.url(endpoint), headers=self.headers, json=json, timeout=30, allow_redirects=False)
 
     def delete(self, endpoint):
-        return requests.delete(self.url(endpoint), headers=self.headers, timeout=30)
+        return requests.delete(self.url(endpoint), headers=self.headers, timeout=30, allow_redirects=False)
