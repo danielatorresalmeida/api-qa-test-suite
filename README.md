@@ -18,7 +18,7 @@ The project exercises the ReqRes API and demonstrates reusable API clients, posi
 
 ## 🧪 Current Test Coverage
 
-The current suite collects **5 test scenarios**.
+The live ReqRes suite collects **5 test scenarios**. A separate offline client contract suite exercises eight cases using mocked HTTP requests.
 
 ### User list
 
@@ -113,6 +113,18 @@ Generate the HTML report:
 ```bash
 python -m pytest --html=docs/assets/reports/api-qa/index.html --self-contained-html --css=config/pytest-html.css
 ```
+
+## Offline client contract checks
+
+Run without a ReqRes key or network requests to the API:
+
+```bash
+python -m pytest -q checks/client_contract.py
+```
+
+These checks cover all five HTTP methods, headers, query/body forwarding, timeouts, explicit configuration overrides and credential-free configuration. The client now returns redirect responses directly instead of automatically following them, so a custom API key is not forwarded by a redirect. Review any 3xx and configure the intended trusted base URL explicitly. Only use API credentials with a trusted endpoint. Mocked tests do not establish live API availability or validate a real provider response.
+
+The offline workflow is independent of the existing five live scenarios and their published report; the live workflow still requires its own configuration.
 
 ## 🔐 API Configuration
 
